@@ -24,9 +24,8 @@ namespace AdmissionCommittee
             var appService = new ApplicationService();
             var compService = new CompetitionService();
 
-            var loginViewModel = new LoginViewModel(userService, appService, compService);
-            var loginWindow = new LoginWindow(loginViewModel);
-            loginWindow.Show();
+            var mainWindow = new MainWindow(true, userService, appService, compService);
+            mainWindow.Show();
         }
     }
 }

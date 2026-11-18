@@ -12,18 +12,9 @@ namespace AdmissionCommittee.Views
             InitializeComponent();
             DataContext = new MainViewModel(userService, abitService, compService);
 
-            if (isSecretary)
-            {
-                Title = "Приемная комиссия | Работодатель";
+                Title = "Приемная комиссия";
                 SecretaryPanel.Visibility = Visibility.Visible;
                 AssistantPanel.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                Title = "Приемная комиссия | Работник";
-                SecretaryPanel.Visibility = Visibility.Collapsed;
-                AssistantPanel.Visibility = Visibility.Visible;
-            }
         }
     }
 }
