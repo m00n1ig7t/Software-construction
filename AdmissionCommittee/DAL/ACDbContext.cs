@@ -8,6 +8,7 @@ public class ACDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         if (!optionsBuilder.IsConfigured)
         {
             var cs = ConfigurationManager.ConnectionStrings["AСDb"]?.ConnectionString

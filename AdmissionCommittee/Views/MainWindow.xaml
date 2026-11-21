@@ -22,9 +22,6 @@
     </Window.Resources>
 
     <Grid>
-        <StackPanel x:Name="AssistantPanel" Margin="20" Visibility="Collapsed">
-            <TextBlock Text="Панель работника" FontSize="20" FontWeight="Bold"/>
-        </StackPanel>
 
         <Grid x:Name="SecretaryPanel" Visibility="Collapsed">
             <Grid.ColumnDefinitions>
@@ -49,7 +46,7 @@
             <Grid Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding WorkersVisibility}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="420"/>
                 </Grid.ColumnDefinitions>
 
                 <Grid Grid.Column="0" Margin="20">
@@ -98,12 +95,44 @@
                             <TextBlock Text="Информация о работнике" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
 
                             <TextBlock Text="ФИО:" FontWeight="Bold" Margin="0,0,0,5"/>
-                            <TextBox Text="{Binding DataContext.EditFullName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" Margin="0,0,0,10"/>
+                            <TextBox Text="{Binding DataContext.EditFullName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" Margin="0,0,0,15"/>
 
-                            <Button Content="Сохранить ФИО" Height="30" Background="Gray" Foreground="White" FontWeight="Bold"
-                                    Command="{Binding DataContext.SaveChangesCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,20"/>
+                            <!-- смены табличка -->
+                            <TextBlock Text="Рабочие смены:" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <DataGrid ItemsSource="{Binding Worktimes}" SelectedItem="{Binding DataContext.SelectedWorktime, RelativeSource={RelativeSource AncestorType=Window}}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,0,0,10" MaxHeight="200"> <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat='dd.MM.yyyy'}" Width="80"/>
+                                    <DataGridTextColumn Header="Приход" Binding="{Binding TimeIn, StringFormat='hh\\:mm'}" Width="60"/>
+                                    <DataGridTextColumn Header="Уход" Binding="{Binding TimeOut, StringFormat='hh\\:mm'}" Width="60"/>
+                                    <DataGridComboBoxColumn Header="Должность" 
+                                                            SelectedValueBinding="{Binding JobTitleId}" 
+                                                            SelectedValuePath="Id" 
+                                                            DisplayMemberPath="Name" Width="*">
+                                        <DataGridComboBoxColumn.ElementStyle>
+                                            <Style TargetType="ComboBox">
+                                                <Setter Property="ItemsSource" Value="{Binding DataContext.AllJobTitles, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                            </Style>
+                                        </DataGridComboBoxColumn.ElementStyle>
+                                        <DataGridComboBoxColumn.EditingElementStyle>
+                                            <Style TargetType="ComboBox">
+                                                <Setter Property="ItemsSource" Value="{Binding DataContext.AllJobTitles, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                            </Style>
+                                        </DataGridComboBoxColumn.EditingElementStyle>
+                                    </DataGridComboBoxColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
 
-                            <Separator Margin="0,0,0,15"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"> 
+                                <Button Content="Добавить смену" Height="30" Background="Gray" Foreground="White" 
+                                        Command="{Binding DataContext.AddWorktimeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        Margin="0,5,20,20"/>
+                                <Button Content="Удалить смену" Height="30" Background="Gray" Foreground="White" 
+                                        Command="{Binding DataContext.DeleteWorktimeCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        Margin="0,5,10,20"/>
+                                <Button Content="Сохранить изменения" Height="30" Background="Gray" Foreground="White"
+                                        Command="{Binding DataContext.SaveChangesCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        Margin="0,5,0,20"/>
+                            </StackPanel>
+
 
                             <TextBlock Text="Расчет за период:" FontWeight="Bold" Margin="0,0,0,10"/>
                             <TextBlock Text="С:" Margin="0,0,0,2"/>
@@ -141,9 +170,74 @@
             </Grid>
 
             <!-- вкладка должности -->
-            <Grid Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding JobsVisibility}" Margin="20">
-                <TextBlock Text="Должности" FontSize="28" FontWeight="Bold" VerticalAlignment="Top"/>
-                <TextBlock Text="Пусто" FontSize="16" Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <Grid Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding JobsVisibility}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+
+
+                <Grid Grid.Column="0" Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Должности" FontSize="28" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+                        <Button Content="Создать" Width="100" Height="35" Margin="0,0,10,0" Background="Gray" Foreground="White" Command="{Binding AddJobCommand}"/>
+                        <Button Content="Удалить" Width="100" Height="35" Background="Gray" Foreground="White" Command="{Binding DeleteJobCommand}"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="2" ItemsSource="{Binding JobTitles}" SelectedItem="{Binding SelectedJobTitle}"
+         BorderThickness="0" Background="Transparent"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+         Padding="0,0,15,0">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Margin="0"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,10" Background="LightGray" CornerRadius="8" Padding="15" Cursor="Hand">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Ellipse Grid.Column="0" Width="50" Height="50" Fill="Gray" VerticalAlignment="Center"/>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                                            <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <!-- панелька редактирования справа -->
+                <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1,0,0,0" Padding="20,20,0,20">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,0,15,0" DataContext="{Binding SelectedJobTitle}">
+                            <TextBlock Text="Информация о должности" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Название:" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding DataContext.EditJobName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Ставка (руб/час):" FontWeight="Bold" Margin="0,0,0,5"/>
+                            <TextBox Text="{Binding DataContext.EditJobRate, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" Margin="0,0,0,20"/>
+
+                            <Button Content="Сохранить изменения" Height="35" Background="Gray" Foreground="White" FontWeight="Bold"
+                        Command="{Binding DataContext.SaveJobCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
             </Grid>
 
             <!-- вкладка отчеты -->

@@ -11,6 +11,10 @@ namespace AdmissionCommittee.Models
 
         public ObservableCollection<SalaryDetailModel> SalaryDetails { get; set; } = new();
 
+        public ObservableCollection<WorktimeModel> Worktimes { get; set; } = new();
+
+
+
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string name)
         {
@@ -26,5 +30,17 @@ namespace AdmissionCommittee.Models
         public string JobTitle { get; set; } = "";
         public int Hours { get; set; }
         public decimal Salary { get; set; }
+    }
+
+
+    public class WorktimeModel
+    {
+        public int Id { get; set; }
+        public DateTime Date { get; set; }
+        public TimeSpan TimeIn { get; set; }
+        public TimeSpan? TimeOut { get; set; }
+
+        public int JobTitleId { get; set; }
+        public string JobTitleName { get; set; } = "";
     }
 }

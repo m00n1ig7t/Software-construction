@@ -1,0 +1,218 @@
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.AssemblyReference.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee_MarkupCompile.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.exe
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll.config
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.deps.json
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.runtimeconfig.json
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.g.resources
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.AssemblyInfoInputs.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.AssemblyInfo.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.CoreCompileInputs.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Admissio.D01A2304.Up2Date
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\refint\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.genruntimeconfig.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\ref\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.exe
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll.config
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.deps.json
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.runtimeconfig.json
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.AssemblyReference.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee_MarkupCompile.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.g.resources
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.CoreCompileInputs.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Admissio.D01A2304.Up2Date
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\refint\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.genruntimeconfig.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\ref\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.exe
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll.config
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.deps.json
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.runtimeconfig.json
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.AssemblyReference.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee_MarkupCompile.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.g.resources
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.CoreCompileInputs.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.sourcelink.json
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Admissio.D01A2304.Up2Date
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\refint\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.genruntimeconfig.cache
+C:\Users\jssid\source\repos\GlobalProjects\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\ref\AdmissionCommittee.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.exe
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll.config
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.deps.json
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.runtimeconfig.json
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.pdb
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.pdb
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.AssemblyReference.cache
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.baml
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.baml
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.baml
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.g.cs
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.g.cs
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\LoginWindow.g.cs
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee_MarkupCompile.cache
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.g.resources
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.CoreCompileInputs.cache
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Admissio.D01A2304.Up2Date
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\refint\AdmissionCommittee.dll
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.genruntimeconfig.cache
+C:\Users\jssid\OneDrive\Рабочий стол\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\ref\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.exe
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll.config
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.deps.json
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.runtimeconfig.json
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\BLL.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\bin\Debug\net8.0-windows\DAL.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.AssemblyReference.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddApplicationWindow.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddWorkerWindow.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee_MarkupCompile.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.g.resources
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.csproj.CoreCompileInputs.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.sourcelink.json
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Admissio.D01A2304.Up2Date
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\refint\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.pdb
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\AdmissionCommittee.genruntimeconfig.cache
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\ref\AdmissionCommittee.dll
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddJobWindow.baml
+C:\Users\jssid\source\repos\AdmissionCommittee\AdmissionCommittee\obj\Debug\net8.0-windows\Views\AddJobWindow.g.cs

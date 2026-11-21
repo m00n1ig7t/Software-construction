@@ -52,6 +52,11 @@ namespace AdmissionCommittee.ViewModels
         public ICommand AddApplicationCommand { get; }
         public ICommand DeleteApplicationCommand { get; }
         public ICommand EditApplicationCommand { get; }
+        public ICommand AddJobCommand { get; }
+        public ICommand DeleteJobCommand { get; }
+        public ICommand SaveJobCommand { get; }
+        public ICommand AddWorktimeCommand { get; }
+        public ICommand DeleteWorktimeCommand { get; }
 
 
         // вкладка работники
@@ -60,7 +65,16 @@ namespace AdmissionCommittee.ViewModels
         public WorkerModel SelectedWorker
         {
             get => _selectedWorker;
-            set { _selectedWorker = value; OnPropertyChanged(nameof(SelectedWorker)); if (_selectedWorker != null) EditFullName = _selectedWorker.FullName; }
+            set
+            {
+                _selectedWorker = value;
+                OnPropertyChanged(nameof(SelectedWorker));
+                if (_selectedWorker != null)
+                {
+                    EditFullName = _selectedWorker.FullName;
+                    LoadWorktimes();
+                }
+            }
         }
 
 
@@ -80,10 +94,50 @@ namespace AdmissionCommittee.ViewModels
         public decimal TotalSalary { get => _totalSalary; set { _totalSalary = value; OnPropertyChanged(nameof(TotalSalary)); } }
 
 
+        private WorktimeModel _selectedWorktime;
+        public WorktimeModel SelectedWorktime
+        {
+            get => _selectedWorktime;
+            set { _selectedWorktime = value; OnPropertyChanged(nameof(SelectedWorktime)); }
+        }
+
         public ICommand CalculateCommand { get; }
         public ICommand AddWorkerCommand { get; }
         public ICommand DeleteWorkerCommand { get; }
         public ICommand SaveChangesCommand { get; }
+
+
+
+
+
+        // вкладка должностм
+        public ObservableCollection<JobTitleModel> JobTitles { get; set; } = new();
+        private JobTitleModel _selectedJobTitle;
+        public JobTitleModel SelectedJobTitle
+        {
+            get => _selectedJobTitle;
+            set
+            {
+                _selectedJobTitle = value;
+                OnPropertyChanged(nameof(SelectedJobTitle));
+                if (_selectedJobTitle != null)
+                {
+                    EditJobName = _selectedJobTitle.Name;
+                    EditJobRate = _selectedJobTitle.Rate;
+                }
+            }
+        }
+        private string _editJobName = "";
+        public string EditJobName { get => _editJobName; set { _editJobName = value; OnPropertyChanged(nameof(EditJobName)); } }
+        private int _editJobRate;
+        public int EditJobRate { get => _editJobRate; set { _editJobRate = value; OnPropertyChanged(nameof(EditJobRate)); } }
+
+        public ObservableCollection<JobTitleModel> AllJobTitles { get; set; } = new();
+
+
+
+
+
 
 
         // вкладка абитуриенты
@@ -108,27 +162,42 @@ namespace AdmissionCommittee.ViewModels
         public ICommand LoadCompetitionCommand { get; }
 
 
+
         public MainViewModel(UserService userService, ApplicationService abitService, CompetitionService compService)
         {
             _userService = userService;
             _appService = abitService;
             _compService = compService;
 
-            ShowWorkersCommand = new RelayCommand(_ => ActiveTab = "Workers");
+            LoadJobTitles();
+
+            ShowWorkersCommand = new RelayCommand(_ =>
+            {
+                ActiveTab = "Workers";
+                LoadJobTitles();    
+                LoadWorktimes();   
+            });
             ShowJobsCommand = new RelayCommand(_ => ActiveTab = "Jobs");
+
             ShowAbiturientsCommand = new RelayCommand(_ => { ActiveTab = "Abiturients"; LoadApplications(); });
             ShowCompetitionCommand = new RelayCommand(_ => { ActiveTab = "Competition"; LoadSpecialities(); });
             ShowReportsCommand = new RelayCommand(_ => ActiveTab = "Reports");
 
             CalculateCommand = new RelayCommand(_ => Calculate());
             AddWorkerCommand = new RelayCommand(_ => AddWorker());
-            DeleteWorkerCommand = new RelayCommand(_ => DeleteWorker());
+            DeleteWorkerCommand = new RelayCommand(_ => DeleteWorker()); 
+            AddWorktimeCommand = new RelayCommand(_ => AddWorktime());
+            DeleteWorktimeCommand = new RelayCommand(_ => DeleteWorktime());
             SaveChangesCommand = new RelayCommand(_ => SaveChanges());
             LoadCompetitionCommand = new RelayCommand(_ => LoadCompetition());
             AddApplicationCommand = new RelayCommand(_ => AddApplication());
             DeleteApplicationCommand = new RelayCommand(_ => DeleteApplication());
             EditApplicationCommand = new RelayCommand(_ => EditApplication());
 
+
+            AddJobCommand = new RelayCommand(_ => AddJob());
+            DeleteJobCommand = new RelayCommand(_ => DeleteJob());
+            SaveJobCommand = new RelayCommand(_ => SaveJob());
 
             LoadWorkers();
         }
@@ -208,6 +277,8 @@ namespace AdmissionCommittee.ViewModels
 
         private void LoadWorkers()
         {
+            int? currentId = SelectedWorker?.Id;
+
             Workers.Clear();
             var workersFromDb = _userService.GetAllWorkers();
             foreach (var w in workersFromDb)
@@ -215,6 +286,11 @@ namespace AdmissionCommittee.ViewModels
                 string fullName = $"{w.last_name} {w.first_name}";
                 if (!string.IsNullOrWhiteSpace(w.middle_name)) fullName += $" {w.middle_name}";
                 Workers.Add(new WorkerModel { Id = w.id, FullName = fullName });
+            }
+
+            if (currentId.HasValue)
+            {
+                SelectedWorker = Workers.FirstOrDefault(w => w.Id == currentId.Value);
             }
         }
 
@@ -227,11 +303,30 @@ namespace AdmissionCommittee.ViewModels
                 string lastName = parts.Length > 0 ? parts[0] : "";
                 string firstName = parts.Length > 1 ? parts[1] : "";
                 string middleName = parts.Length > 2 ? parts[2] : "";
-                _userService.UpdateUser(SelectedWorker.Id, firstName, lastName, middleName);
-                MessageBox.Show("Данные успешно сохранены", "Успех");
+
+                var wts = SelectedWorker.Worktimes.Select(w => new BLL.DTO.Worktime
+                {
+                    Id = w.Id,
+                    Date = w.Date,
+                    TimeIn = w.TimeIn,
+                    TimeOut = w.TimeOut,
+                    JobTitleId = w.JobTitleId,
+                    JobTitleName = w.JobTitleName
+                }).ToList();
+                _userService.SaveWorkerData(SelectedWorker.Id, firstName, lastName, middleName, wts);
+
                 LoadWorkers();
+                LoadJobTitles();
+                // перезагрузить смены
+                LoadWorktimes();
+
+                MessageBox.Show("Данные и смены сохранены", "Успех");
+
             }
-            catch (Exception ex) { MessageBox.Show("Ошибка сохранения: " + ex.Message, "Ошибка"); }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message, "Ошибка");
+            }
         }
 
         private void Calculate()
@@ -322,6 +417,128 @@ namespace AdmissionCommittee.ViewModels
                 LoadApplications();
             }
         }
+
+
+        private void LoadJobTitles()
+        {
+            JobTitles.Clear();
+            AllJobTitles.Clear(); 
+
+            var jobs = _userService.GetAllJobTitles();
+            foreach (var j in jobs)
+            {
+                var model = new JobTitleModel { 
+                    Id = j.Id, 
+                    Name = j.Name, 
+                    Rate = j.Rate 
+                };
+
+                JobTitles.Add(model);     
+                AllJobTitles.Add(model);   
+            }
+        }
+
+        private void AddJob()
+        {
+            var window = new AddJobWindow(_userService);
+            window.Owner = System.Windows.Application.Current.MainWindow;
+
+            if (window.ShowDialog() == true)
+            {
+                LoadJobTitles();
+            }
+        }
+
+        private void DeleteJob()
+        {
+            if (SelectedJobTitle == null) return;
+            var result = MessageBox.Show($"Удалить должность {SelectedJobTitle.Name}?", "Подтверждение", MessageBoxButton.YesNo);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    _userService.DeleteJobTitle(SelectedJobTitle.Id);
+                    LoadJobTitles();
+                    SelectedJobTitle = null;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Невозможно удалить", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
+            }
+        }
+
+        private void SaveJob()
+        {
+            if (SelectedJobTitle == null) return;
+            try
+            {
+                _userService.UpdateJobTitle(SelectedJobTitle.Id, EditJobName, EditJobRate);
+                MessageBox.Show("Должность сохранена", "Успех");
+                LoadJobTitles();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message, "Ошибка");
+            }
+        }
+
+
+
+        private void LoadWorktimes()
+        {
+            if (SelectedWorker == null) return; 
+
+            SelectedWorker.Worktimes.Clear();
+
+            var wts = _userService.GetWorktimes(SelectedWorker.Id);
+            foreach (var wt in wts)
+            {
+                SelectedWorker.Worktimes.Add(new WorktimeModel
+                {
+                    Id = wt.Id,
+                    Date = wt.Date,
+                    TimeIn = wt.TimeIn,
+                    TimeOut = wt.TimeOut,
+                    JobTitleId = wt.JobTitleId,
+                    JobTitleName = wt.JobTitleName
+                });
+            }
+        }
+
+        private void AddWorktime()
+        {
+            if (SelectedWorker == null) return;
+
+            if (AllJobTitles.Count == 0) LoadJobTitles();
+
+            SelectedWorker.Worktimes.Add(new WorktimeModel
+            {
+                Id = 0,
+                Date = DateTime.Now.Date,
+                TimeIn = new TimeSpan(9, 0, 0),
+                TimeOut = null,
+                JobTitleId = AllJobTitles.FirstOrDefault()?.Id ?? 1,
+                JobTitleName = AllJobTitles.FirstOrDefault()?.Name ?? ""
+            });
+        }
+
+        private void DeleteWorktime()
+        {
+            if (SelectedWorker == null) return;
+
+            if (SelectedWorktime == null)
+            {
+                MessageBox.Show("Выберите смену в таблице для удаления", "Внимание");
+                return;
+            }
+
+            SelectedWorker.Worktimes.Remove(SelectedWorktime);
+            SelectedWorktime = null; 
+            
+            SaveChanges(); 
+        }
+
 
 
         public event PropertyChangedEventHandler? PropertyChanged;

@@ -14,7 +14,6 @@ namespace AdmissionCommittee.Views
 
                 Title = "Приемная комиссия";
                 SecretaryPanel.Visibility = Visibility.Visible;
-                AssistantPanel.Visibility = Visibility.Collapsed;
         }
     }
 }
