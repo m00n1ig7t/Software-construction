@@ -18,37 +18,45 @@ namespace AdmissionCommittee.ViewModels
 
 
         // для выпадающих списков
-        public List<AppDto> Abiturients { get; set; } = new(); 
+        public List<AppDto> Abiturients { get; set; } = new();
         public List<Speciality> Specialities { get; set; } = new();
         private List<int> _priorities = new();
         public List<int> Priorities { get => _priorities; set { _priorities = value; OnPropertyChanged(nameof(Priorities)); } }
 
-
         // выбранные значения
-        public int SelectedPriority { get; set; } = 1;
-        private AppDto _selectedAbiturient;
+        private AppDto selectedAbiturient;
         public AppDto SelectedAbiturient
         {
-            get => _selectedAbiturient;
-            set { _selectedAbiturient = value; OnPropertyChanged(nameof(SelectedAbiturient)); }
+            get { return selectedAbiturient; }
+            set { selectedAbiturient = value; OnPropertyChanged("SelectedAbiturient"); }
         }
-        public Speciality SelectedSpeciality { get; set; }
 
+        private int selectedPriority = 1;
+        public int SelectedPriority
+        {
+            get { return selectedPriority; }
+            set { selectedPriority = value; OnPropertyChanged("SelectedPriority"); }
+        }
+
+        private Speciality selectedSpeciality;
+        public Speciality SelectedSpeciality
+        {
+            get { return selectedSpeciality; }
+            set { selectedSpeciality = value; OnPropertyChanged("SelectedSpeciality"); }
+        }
 
         public string WindowTitle => _editAppId == null ? "Новое заявление" : "Редактирование заявления";
-
 
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
         public event Action<bool>? RequestClose;
-
 
         // добавить заявление
         public AddApplicationViewModel(ApplicationService appService, CompetitionService compService)
         {
             _appService = appService;
             _compService = compService;
-            Abiturients = _appService.GetAllAbiturientsForCombo();
+            Abiturients = _appService.GetAllAbiturients();
             Specialities = _compService.GetAllSpecialities();
 
             Priorities = new List<int> { 1, 2 };
@@ -63,7 +71,7 @@ namespace AdmissionCommittee.ViewModels
             _editAppId = appToEdit.AppId;
             SelectedAbiturient = Abiturients.Find(a => a.AppId == appToEdit.AbiturientId);
             SelectedSpeciality = Specialities.Find(s => s.Id == appToEdit.SpecialityId);
-            SelectedPriority = appToEdit.Priority; 
+            SelectedPriority = appToEdit.Priority;
         }
 
         private void Save()
@@ -83,6 +91,10 @@ namespace AdmissionCommittee.ViewModels
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        public void OnPropertyChanged(string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
+        }
     }
 }

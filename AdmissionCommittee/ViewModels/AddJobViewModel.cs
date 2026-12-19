@@ -10,9 +10,19 @@ namespace AdmissionCommittee.ViewModels
     {
         private readonly UserService _userService;
 
-        public string JobName { get; set; } = "";
-        public string JobRateStr { get; set; } = "";
+        private string jobName = "";
+        public string JobName
+        {
+            get { return jobName; }
+            set { jobName = value; OnPropertyChanged("JobName"); }
+        }
 
+        private string jobRateStr = "";
+        public string JobRateStr
+        {
+            get { return jobRateStr; }
+            set { jobRateStr = value; OnPropertyChanged("JobRateStr"); }
+        }
 
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
@@ -36,7 +46,7 @@ namespace AdmissionCommittee.ViewModels
 
             if (!int.TryParse(JobRateStr, out int rate) || rate < 0)
             {
-                MessageBox.Show("ставка может быть больше или равна 0", "Ошибка");
+                MessageBox.Show("Cтавка может быть больше или равна 0", "Ошибка");
                 return;
             }
 
@@ -52,6 +62,10 @@ namespace AdmissionCommittee.ViewModels
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        public void OnPropertyChanged(string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
+        }
     }
 }

@@ -23,8 +23,9 @@ public class ACDbContext : DbContext
     public DbSet<abiturient> abiturients { get; set; }
     public DbSet<speciality> specialities { get; set; }
     public DbSet<application> applications { get; set; }
-    public DbSet<exam_score> exam_scores { get; set; }
+    public DbSet<exam_score> exam_score { get; set; }
     public DbSet<subject> subjects { get; set; }
     public DbSet<subject_speciality> subject_specialities { get; set; }
+
 
 }

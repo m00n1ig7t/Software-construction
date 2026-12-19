@@ -1,18 +1,18 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using DAL;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DAL
+public class exam_score
 {
-    [Table("exam_score")]
-    public class exam_score
-    {
-        [Key]
-        public int exam_score_id { get; set; }
-        public int abiturient_id { get; set; }
-        public int subject_id { get; set; }
-        public int score { get; set; }
+    [Key]
+    public int exam_score_id { get; set; }
+    public int abiturient_id { get; set; }
+    public int subject_id { get; set; }
+    public int score { get; set; }
 
-        public virtual abiturient abiturient { get; set; } = null!;
-        public virtual subject subject { get; set; } = null!;
-    }
+    [ForeignKey(nameof(abiturient_id))]
+    public virtual abiturient abiturient { get; set; } = null!;
+
+    [ForeignKey(nameof(subject_id))]
+    public virtual subject subject { get; set; } = null!;
 }

@@ -10,5 +10,8 @@
         public int Score { get; set; }
         public int Achievement { get; set; }
         public int Priority { get; set; }
+        public string Faculty { get; set; } = "";
+        public string Status { get; set; } = "";
+        public string Subjects { get; set; } = "";
     }
 }

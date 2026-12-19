@@ -15,25 +15,53 @@ namespace BLL.Services
             db = new ACDbContext();
         }
 
-        public List<Application> GetAllApplications() // получение всех заявлений для таблицы
+        public List<Application> GetAllApplications()
         {
-            return db.applications
+            var subjectNames = db.subjects.ToDictionary(s => s.subject_id, s => s.name);
+            var result = new List<Application>();
+
+            var apps = db.applications
                 .Join(db.abiturients, app => app.abiturient_id, ab => ab.abiturient_id, (app, ab) => new { app, ab })
                 .Join(db.specialities, x => x.app.speciality_id, spec => spec.speciality_id, (x, spec) => new { x.app, x.ab, spec })
-                .Select(x => new Application
+                .ToList();
+
+            foreach (var ap in apps)
+            {
+                var subjects = new List<string>();
+                int total = 0;
+
+                var examScores = db.exam_score
+                    .Where(s => s.abiturient_id == ap.ab.abiturient_id)
+                    .ToList();
+
+                foreach (var s in examScores)
                 {
-                    AppId = x.app.application_id,
-                    AbiturientId = x.ab.abiturient_id,
-                    FullName = $"{x.ab.last_name} {x.ab.first_name} {x.ab.middle_name}".Trim(),
-                    Speciality = x.spec.name,
-                    SpecialityId = x.spec.speciality_id,
-                    Score = db.exam_scores.Where(s => s.abiturient_id == x.ab.abiturient_id).Sum(s => (int)s.score),
-                    Achievement = x.ab.achievement,
-                    Priority = x.app.priority
-                }).ToList();
+                    string name = "";
+                    if (subjectNames.ContainsKey(s.subject_id))
+                        name = subjectNames[s.subject_id];
+
+                    subjects.Add(name + ": " + s.score);
+                    total += s.score;
+                }
+
+                result.Add(new Application
+                {
+                    AppId = ap.app.application_id,
+                    AbiturientId = ap.ab.abiturient_id,
+                    FullName = $"{ap.ab.last_name} {ap.ab.first_name} {ap.ab.middle_name}".Trim(),
+                    Speciality = ap.spec.name,
+                    SpecialityId = ap.spec.speciality_id,
+                    Score = total + ap.ab.achievement,
+                    Achievement = ap.ab.achievement,
+                    Priority = ap.app.priority,
+                    Subjects = string.Join("; ", subjects)
+                });
+            }
+
+            return result;
         }
 
-        public List<Application> GetAllAbiturientsForCombo()
+        public List<Application> GetAllAbiturients()
         {
             return db.abiturients.Select(ab => new Application
             {
@@ -46,6 +74,7 @@ namespace BLL.Services
         {
             var userApps = db.applications.Where(a => a.abiturient_id == abiturientId).ToList(); // все заявления абитуриента
 
+            if (userApps.Any(a => a.speciality_id == specialityId)) throw new Exception("У абитуриента уже есть заявление на эту специальность");
             if (userApps.Any(a => a.priority == priority)) throw new Exception($"У абитуриента уже есть заявление с приоритетом {priority}");
             if (userApps.Count == 0 && priority != 1) throw new Exception("Первое заявление должно иметь приоритет 1");
 
@@ -91,6 +120,37 @@ namespace BLL.Services
             app.speciality_id = specialityId;
             app.priority = priority;
             db.SaveChanges();
+        }
+
+
+        // отчет2 кто куда проходит
+        public List<FacultyReport> GetSpecialityReport()
+        {
+            var compService = new CompetitionService();
+            var specialities = db.specialities.ToList();
+
+            var facult = new Dictionary<string, FacultyReport>();
+
+            foreach (var spec in specialities)
+            {
+                // поступающие на специальность
+                var list = compService.GetCompetition(spec.speciality_id);
+
+                var s = new SpecialityReport
+                {
+                    SpecialityName = spec.name,
+                    PlanPlaces = spec.plan_places,
+                    Abiturients = list.Where(c => c.Status == "Проходит").ToList()
+                };
+
+                string f = spec.faculty;
+                
+                if (!facult.ContainsKey(f)) facult[f] = new FacultyReport { FacultyName = f };
+
+                facult[f].Specialities.Add(s);
+            }
+
+            return facult.Values.OrderBy(f => f.FacultyName).ToList();
         }
     }
 }

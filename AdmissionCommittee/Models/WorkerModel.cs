@@ -1,46 +1,82 @@
-﻿using System.Collections.ObjectModel;
+﻿using BLL.DTO;
+using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 
 namespace AdmissionCommittee.Models
 {
     public class WorkerModel : INotifyPropertyChanged
     {
-        public int Id { get; set; }
-        public string FullName { get; set; } = "";
-        public string MiddleName { get; set; } = "";
+        private int id;
+        private string fullName = "";
 
-        public ObservableCollection<SalaryDetailModel> SalaryDetails { get; set; } = new();
+        public int Id
+        {
+            get { return id; }
+            set { id = value; OnPropertyChanged("Id"); }
+        }
+        public string FullName
+        {
+            get { return fullName; }
+            set { fullName = value; OnPropertyChanged("FullName"); }
+        }
 
+        public ObservableCollection<Salary> SalaryDetails { get; set; } = new();
         public ObservableCollection<WorktimeModel> Worktimes { get; set; } = new();
 
-
-
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string name)
+        public void OnPropertyChanged(string prop = "")
         {
             if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(name));
-            }
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
         }
     }
 
-    public class SalaryDetailModel
+    public class WorktimeModel : INotifyPropertyChanged
     {
-        public string JobTitle { get; set; } = "";
-        public int Hours { get; set; }
-        public decimal Salary { get; set; }
-    }
+        private int id;
+        private DateTime date;
+        private TimeSpan timeIn;
+        private TimeSpan? timeOut;
+        private int jobTitleId;
+        private string jobTitleName = "";
 
+        public int Id
+        {
+            get { return id; }
+            set { id = value; OnPropertyChanged("Id"); }
+        }
+        public DateTime Date
+        {
+            get { return date; }
+            set { date = value; OnPropertyChanged("Date"); }
+        }
+        public TimeSpan TimeIn
+        {
+            get { return timeIn; }
+            set { timeIn = value; OnPropertyChanged("TimeIn"); }
+        }
+        public TimeSpan? TimeOut
+        {
+            get { return timeOut; }
+            set { timeOut = value; OnPropertyChanged("TimeOut"); }
+        }
+        public int JobTitleId
+        {
+            get { return jobTitleId; }
+            set { jobTitleId = value; OnPropertyChanged("JobTitleId"); }
+        }
+        public string JobTitleName
+        {
+            get { return jobTitleName; }
+            set { jobTitleName = value; OnPropertyChanged("JobTitleName"); }
+        }
 
-    public class WorktimeModel
-    {
-        public int Id { get; set; }
-        public DateTime Date { get; set; }
-        public TimeSpan TimeIn { get; set; }
-        public TimeSpan? TimeOut { get; set; }
-
-        public int JobTitleId { get; set; }
-        public string JobTitleName { get; set; } = "";
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public void OnPropertyChanged(string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
+        }
     }
 }

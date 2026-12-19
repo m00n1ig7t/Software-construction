@@ -11,6 +11,7 @@ namespace DAL
         public int speciality_id { get; set; }
         public string name { get; set; } = "";
         public int plan_places { get; set; }
+        public string faculty { get; set; } = "";
 
         public virtual ICollection<application> applications { get; set; } = new List<application>();
     }

@@ -16,7 +16,24 @@ namespace AdmissionCommittee
             if (string.IsNullOrEmpty(connStr))
             {
                 MessageBox.Show("Ошибка: Не удалось найти строку подключения", "Ошибка");
-                Application.Current.Shutdown();
+                Shutdown();
+                return;
+            }
+
+            try
+            {
+                using var db = new ACDbContext();
+                if (!db.Database.CanConnect())
+                {
+                    MessageBox.Show("Нет подключения к базе данных", "Ошибка");
+                    Shutdown();
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка подключения к базе данных: " + ex.Message, "Ошибка");
+                Shutdown();
                 return;
             }
 
@@ -24,7 +41,7 @@ namespace AdmissionCommittee
             var appService = new ApplicationService();
             var compService = new CompetitionService();
 
-            var mainWindow = new MainWindow(true, userService, appService, compService);
+            var mainWindow = new MainWindow(userService, appService, compService);
             mainWindow.Show();
         }
     }

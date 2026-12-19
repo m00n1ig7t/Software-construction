@@ -4,16 +4,32 @@ using System.Windows;
 using System.Windows.Input;
 using BLL.Services;
 
-
 namespace AdmissionCommittee.ViewModels
 {
     public class AddWorkerViewModel : INotifyPropertyChanged
     {
         private UserService _userService;
 
-        public string FirstName { get; set; } = "";
-        public string LastName { get; set; } = "";
-        public string MiddleName { get; set; } = "";
+        private string firstName = "";
+        public string FirstName
+        {
+            get { return firstName; }
+            set { firstName = value; OnPropertyChanged("FirstName"); }
+        }
+
+        private string lastName = "";
+        public string LastName
+        {
+            get { return lastName; }
+            set { lastName = value; OnPropertyChanged("LastName"); }
+        }
+
+        private string middleName = "";
+        public string MiddleName
+        {
+            get { return middleName; }
+            set { middleName = value; OnPropertyChanged("MiddleName"); }
+        }
 
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
@@ -42,7 +58,10 @@ namespace AdmissionCommittee.ViewModels
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string name) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        public void OnPropertyChanged(string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
+        }
     }
 }
