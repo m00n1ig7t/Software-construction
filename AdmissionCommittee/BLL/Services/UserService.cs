@@ -182,6 +182,26 @@ namespace BLL.Services
             }
         }
 
+        public List<User> GetSecr()
+        {
+            var id = db.job_titles
+                .Where(j => j.name == "Секретарь")
+                .Select(j => j.id)
+                .FirstOrDefault();
+
+            if (id == null) return new List<User>();
+
+            return db.users
+                .Where(u => db.worktimes.Any(w => w.user_id == u.id && w.job_title_id == id))
+                .Select(u => new User
+                {
+                    id = u.id,
+                    first_name = u.first_name,
+                    last_name = u.last_name,
+                    middle_name = u.middle_name
+                }).ToList();
+        }
+
 
         public List<Abiturient> SearchAbiturients(string search)
         {

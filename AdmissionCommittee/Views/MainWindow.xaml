@@ -24,20 +24,20 @@
     <Grid>
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="0.25*" MinWidth="120" MaxWidth="250"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="320"/>
             </Grid.ColumnDefinitions>
 
             <!-- менюшка -->
-            <Border Grid.Column="0" Background="Gray" Padding="10">
+            <Border Grid.Column="0" Background="#001486">
                 <StackPanel>
-                    <TextBlock Text="Меню" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,10,0,20"/>
-                    <Button Content="Работники" Height="40" Margin="0,0,0,10" Background="Gray" Foreground="White" BorderThickness="0" Command="{Binding ShowWorkersCommand}"/>
-                    <Button Content="Должности" Height="40" Margin="0,0,0,10" Background="Gray" Foreground="White" BorderThickness="0" Command="{Binding ShowJobsCommand}"/>
-                    <Button Content="Заявления" Height="40" Margin="0,0,0,10" Background="Gray" Foreground="White" BorderThickness="0" Command="{Binding ShowAbiturientsCommand}"/>
-                    <Button Content="Конкурс" Height="40" Margin="0,0,0,10" Background="Gray" Foreground="White" BorderThickness="0" Command="{Binding ShowCompetitionCommand}"/>
-                    <Button Content="Отчеты" Height="40" Margin="0,0,0,10" Background="Gray" Foreground="White" BorderThickness="0" Command="{Binding ShowReportsCommand}"/>
+                    <TextBlock Text="Меню" Foreground="White" FontSize="25" FontWeight="Bold" Margin="0,30,0,20" HorizontalAlignment="Center" FontFamily="Evolventa"/>
+                    <Button Content="Работники" Height="50" Margin="0,0,0,15" Background="#001486" Foreground="#ffffff" BorderThickness="0" FontFamily="Evolventa" FontSize="18" Command="{Binding ShowWorkersCommand}"/>
+                    <Button Content="Должности" Height="50" Margin="0,0,0,15" Background="#001486" Foreground="#ffffff" BorderThickness="0" FontFamily="Evolventa" FontSize="18" Command="{Binding ShowJobsCommand}"/>
+                    <Button Content="Заявления" Height="50" Margin="0,0,0,15" Background="#001486" Foreground="#ffffff" BorderThickness="0" FontFamily="Evolventa" FontSize="18" Command="{Binding ShowAbiturientsCommand}"/>
+                    <Button Content="Конкурс" Height="50" Margin="0,0,0,15" Background="#001486" Foreground="#ffffff" BorderThickness="0" FontFamily="Evolventa" FontSize="18" Command="{Binding ShowCompetitionCommand}"/>
+                    <Button Content="Отчеты" Height="50" Background="#001486" Foreground="#ffffff" BorderThickness="0" FontFamily="Evolventa" FontSize="18" Command="{Binding ShowReportsCommand}"/>
                 </StackPanel>
             </Border>
 
@@ -45,23 +45,28 @@
             <Grid Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding WorkersVisibility}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="420"/>
+                    <ColumnDefinition Width="0.9*" MinWidth="420" MaxWidth="2000"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- список работников -->
-                <Grid Grid.Column="0" Margin="20">
+                <Grid Grid.Column="0" Margin="20, 0, 0, 0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Text="Работники" FontSize="28" FontWeight="Bold" Margin="0,0,0,15"/>
+                    <TextBlock Grid.Row="0" Text="Работники" FontSize="25" FontWeight="Bold" Margin="0,30,0,15" FontFamily="Evolventa" Foreground="#001486"/>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
-                        <Button Content="Создать" Width="100" Height="35" Margin="0,0,10,0" Background="Gray" Foreground="White" Command="{Binding AddWorkerCommand}"/>
-                        <Button Content="Удалить" Width="100" Height="35" Background="Gray" Foreground="White" Command="{Binding DeleteWorkerCommand}"/>
-                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,0,20,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Content="Добавить" FontFamily="Evolventa" FontSize="18" Height="40" Margin="0,0,10,0" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding AddWorkerCommand}"/>
+                        <Button Grid.Column="1" Content="Удалить" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding DeleteWorkerCommand}"/>
+                    </Grid>
 
                     <ListBox Grid.Row="2" ItemsSource="{Binding Workers}" SelectedItem="{Binding SelectedWorker}"
                              BorderThickness="0" Background="Transparent"
@@ -74,14 +79,14 @@
                         </ListBox.ItemsPanel>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="0,0,0,10" Background="LightGray" CornerRadius="8" Padding="15" Cursor="Hand">
+                                <Border Margin="0,0,0,10" Background="#ededed" CornerRadius="8" Padding="15">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Grid.Column="0" Width="50" Height="50" Fill="Gray" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding FullName}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                        <Ellipse Grid.Column="0" Width="50" Height="50" Fill="#001486" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Foreground="#001486" FontFamily="Evolventa" Text="{Binding FullName}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0"/>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
@@ -90,23 +95,23 @@
                 </Grid>
 
                 <!-- вкладки с информацией -->
-                <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1,0,0,0" Padding="20,20,0,20">
+                <Border Grid.Column="1" BorderBrush="#ededed" BorderThickness="2,0,0,0" Padding="20,30,0,20">
                     <TabControl Background="Transparent" BorderThickness="0">
                         <!-- данные работника и смены -->
-                        <TabItem Header="Данные и смены">
+                        <TabItem Header="Данные и смены" FontFamily="Evolventa" FontSize="15">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                                <StackPanel Margin="0,10,15,0" DataContext="{Binding SelectedWorker}">
-                                    <TextBlock Text="Информация о работнике" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+                                <StackPanel Margin="0,0,20,0" DataContext="{Binding SelectedWorker}">
+                                    <TextBlock Text="Информация о работнике" FontFamily="Evolventa" FontSize="20" Foreground="#001486" FontWeight="Bold" Margin="0,20,0,20"/>
 
-                                    <TextBlock Text="ФИО:" FontWeight="Bold" Margin="0,0,0,5"/>
-                                    <TextBox Text="{Binding DataContext.EditFullName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="14" Padding="5" Margin="0,0,0,15"/>
+                                    <TextBlock Text="ФИО:" FontFamily="Evolventa" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBox Text="{Binding DataContext.EditFullName, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" FontSize="15" Padding="5" Margin="0,0,0,15"/>
 
-                                    <TextBlock Text="Рабочие смены:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Рабочие смены:" FontFamily="Evolventa" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
                                     <DataGrid ItemsSource="{Binding Worktimes}" SelectedItem="{Binding DataContext.SelectedWorktime, RelativeSource={RelativeSource AncestorType=Window}}" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,0,0,10" MaxHeight="250">
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat='dd.MM.yyyy'}" Width="80"/>
-                                            <DataGridTextColumn Header="Приход" Binding="{Binding TimeIn, StringFormat='hh\\:mm'}" Width="60"/>
-                                            <DataGridTextColumn Header="Уход" Binding="{Binding TimeOut, StringFormat='hh\\:mm'}" Width="60"/>
+                                            <DataGridTextColumn Header="Дата" FontFamily="Evolventa" FontSize="15" FontWeight="Bold" Binding="{Binding Date, StringFormat='dd.MM.yyyy'}" Width="80"/>
+                                            <DataGridTextColumn Header="Начало смены" FontFamily="Evolventa" FontSize="15" FontWeight="Bold" Binding="{Binding TimeIn, StringFormat='hh\\:mm'}" Width="60"/>
+                                            <DataGridTextColumn Header="Окончание смены" FontFamily="Evolventa" FontSize="15" FontWeight="Bold" Binding="{Binding TimeOut, StringFormat='hh\\:mm'}" Width="60"/>
                                             <DataGridComboBoxColumn Header="Должность" 
                                                 SelectedValueBinding="{Binding JobTitleId}" 
                                                 SelectedValuePath="Id" 
@@ -127,9 +132,9 @@
                                     </DataGrid>
 
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <Button Content="Добавить смену" Height="30" Background="Gray" Foreground="White" 
+                                        <Button Content="Добавить смену" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" 
                                                 Command="{Binding DataContext.AddWorktimeCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,5,10,20"/>
-                                        <Button Content="Удалить смену" Height="30" Background="Gray" Foreground="White" 
+                                        <Button Content="Удалить смену" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" 
                                                 Command="{Binding DataContext.DeleteWorktimeCommand, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,5,10,20"/>
                                         </StackPanel>
                                     <Button Content="Сохранить изменения" Height="40" Background="Gray" Foreground="White"
@@ -143,7 +148,7 @@
                         <TabItem Header="Расчет зарплаты">
                             <ScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel Margin="0,10,15,0" DataContext="{Binding SelectedWorker}">
-                                    <TextBlock Text="Расчет за период:" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+                                    <TextBlock Text="Расчет за период:" FontWeight="Bold" FontSize="15" Margin="0,0,0,15"/>
 
                                     <TextBlock Text="С:" Margin="0,0,0,2"/>
                                     <DatePicker SelectedDate="{Binding DataContext.StartDate, RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,0,10"/>
@@ -277,9 +282,10 @@
                         <DataGridTextColumn Header="ФИО Абитуриента" Binding="{Binding FullName}" Width="220"/>
                         <DataGridTextColumn Header="Специальность" Binding="{Binding Speciality}" Width="180"/>
                         <DataGridTextColumn Header="Сумма баллов" Binding="{Binding Score}" Width="130"/>
-                        <DataGridTextColumn Header="Предметы: баллы" Binding="{Binding Subjects}" Width="400"/>
+                        <DataGridTextColumn Header="Предметы : баллы" Binding="{Binding Subjects}" Width="400"/>
                         <DataGridTextColumn Header="Достижения" Binding="{Binding Achievement}" Width="110"/>
                         <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="90"/>
+                        <DataGridTextColumn Header="Секретарь" Binding="{Binding UserName}" Width="200"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>

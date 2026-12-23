@@ -19,5 +19,7 @@ namespace DAL
 
         [ForeignKey("speciality_id")]
         public virtual speciality speciality { get; set; } = null!;
+
+        public int? user_id { get; set; }
     }
 }

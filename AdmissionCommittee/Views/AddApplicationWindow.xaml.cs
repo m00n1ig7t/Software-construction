@@ -7,17 +7,17 @@ namespace AdmissionCommittee.Views
 {
     public partial class AddApplicationWindow : Window
     {
-        public AddApplicationWindow(ApplicationService appService, CompetitionService compService)
+        public AddApplicationWindow(ApplicationService appService, CompetitionService compService, UserService userService)
         {
             InitializeComponent();
-            var vm = new AddApplicationViewModel(appService, compService);
+            var vm = new AddApplicationViewModel(appService, compService, userService);
             SetupViewModel(vm);
         }
 
-        public AddApplicationWindow(ApplicationService appService, CompetitionService compService, AppDto appToEdit)
+        public AddApplicationWindow(ApplicationService appService, CompetitionService compService, UserService userService, AppDto app)
         {
             InitializeComponent();
-            var vm = new AddApplicationViewModel(appService, compService, appToEdit);
+            var vm = new AddApplicationViewModel(appService, compService, userService, app);
             SetupViewModel(vm);
         }
 

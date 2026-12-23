@@ -59,13 +59,12 @@ namespace AdmissionCommittee.Services
         public bool ShowAddApplicationDialog(dto app = null)
         {
             Window w;
-            if (app == null) w = new AddApplicationWindow(_appService, _compService);
-            else w = new AddApplicationWindow(_appService, _compService, app);
+            if (app == null) w = new AddApplicationWindow(_appService, _compService, _userService);
+            else w = new AddApplicationWindow(_appService, _compService, _userService, app);
 
             w.Owner = Owner;
             return w.ShowDialog() == true;
         }
-
         public bool ShowAddJobDialog()
         {
             var w = new AddJobWindow(_userService) { Owner = Owner };

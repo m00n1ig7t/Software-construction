@@ -18,6 +18,8 @@ namespace BLL.Services
         public List<Application> GetAllApplications()
         {
             var subjectNames = db.subjects.ToDictionary(s => s.subject_id, s => s.name);
+            var users = db.users.ToDictionary(u => u.id, u => $"{u.last_name} {u.first_name} {u.middle_name}".Trim());
+
             var result = new List<Application>();
 
             var apps = db.applications
@@ -30,9 +32,7 @@ namespace BLL.Services
                 var subjects = new List<string>();
                 int total = 0;
 
-                var examScores = db.exam_score
-                    .Where(s => s.abiturient_id == ap.ab.abiturient_id)
-                    .ToList();
+                var examScores = db.exam_score.Where(s => s.abiturient_id == ap.ab.abiturient_id).ToList();
 
                 foreach (var s in examScores)
                 {
@@ -44,6 +44,10 @@ namespace BLL.Services
                     total += s.score;
                 }
 
+                string userName = "";
+                if (ap.app.user_id.HasValue && users.ContainsKey(ap.app.user_id.Value))
+                    userName = users[ap.app.user_id.Value];
+
                 result.Add(new Application
                 {
                     AppId = ap.app.application_id,
@@ -54,12 +58,17 @@ namespace BLL.Services
                     Score = total + ap.ab.achievement,
                     Achievement = ap.ab.achievement,
                     Priority = ap.app.priority,
-                    Subjects = string.Join("; ", subjects)
+                    Subjects = string.Join("; ", subjects),
+                    UserId = ap.app.user_id,
+                    UserName = userName
                 });
             }
 
             return result;
         }
+
+
+
 
         public List<Application> GetAllAbiturients()
         {
@@ -70,7 +79,7 @@ namespace BLL.Services
             }).ToList();
         }
 
-        public void AddApplication(int abiturientId, int specialityId, int priority)
+        public void AddApplication(int abiturientId, int specialityId, int priority, int? userId)
         {
             var userApps = db.applications.Where(a => a.abiturient_id == abiturientId).ToList(); // все заявления абитуриента
 
@@ -83,7 +92,8 @@ namespace BLL.Services
                 abiturient_id = abiturientId,
                 speciality_id = specialityId,
                 priority = priority,
-                date = DateOnly.FromDateTime(DateTime.Now)
+                date = DateOnly.FromDateTime(DateTime.Now),
+                user_id = userId
             });
             db.SaveChanges();
         }
@@ -106,7 +116,7 @@ namespace BLL.Services
             }
         }
 
-        public void UpdateApplication(int appId, int abiturientId, int specialityId, int priority)
+        public void UpdateApplication(int appId, int abiturientId, int specialityId, int priority, int? userId)
         {
             var app = db.applications.FirstOrDefault(a => a.application_id == appId);
             if (app == null) return;
@@ -119,6 +129,7 @@ namespace BLL.Services
             app.abiturient_id = abiturientId;
             app.speciality_id = specialityId;
             app.priority = priority;
+            app.user_id = userId;
             db.SaveChanges();
         }
 
