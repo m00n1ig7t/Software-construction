@@ -72,14 +72,14 @@
                     <Grid Grid.Row="1" Margin="0,0,20,20">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="0.2*"/>
-                            <ColumnDefinition Width="0.3*" MinWidth="150" MaxWidth="280"/>
+                            <ColumnDefinition Width="0.3*" MinWidth="190" MaxWidth="300"/>
                             <ColumnDefinition Width="10"/>
-                            <ColumnDefinition Width="0.3*" MinWidth="150" MaxWidth="280"/>
+                            <ColumnDefinition Width="0.3*" MinWidth="190" MaxWidth="300"/>
                             <ColumnDefinition Width="0.2*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Column="1" Content="Добавить" FontFamily="Evolventa" FontSize="18" Height="40" Margin="0,0,10,0" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding AddWorkerCommand}"/>
-                        <Button Grid.Column="3" Content="Удалить" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding DeleteWorkerCommand}"/>
+                        <Button Grid.Column="1" Content="Добавить работника" FontFamily="Evolventa" FontSize="18" Height="40" Margin="0,0,10,0" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding AddWorkerCommand}"/>
+                        <Button Grid.Column="3" Content="Удалить работника" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding DeleteWorkerCommand}"/>
                     </Grid>
 
                     <ListBox Grid.Row="2" ItemsSource="{Binding Workers}" SelectedItem="{Binding SelectedWorker}"
@@ -459,7 +459,7 @@
                     </TabItem>
 
                     <!-- проходящие по специальностям общие списки -->
-                    <TabItem Header="Проходящие по специальностям" FontFamily="Evolventa" FontSize="15" Foreground="#001486">
+                    <TabItem Header="Проходящие по конкурсу" FontFamily="Evolventa" FontSize="15" Foreground="#001486">
                         <Grid Margin="0,20,20,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -477,26 +477,59 @@
                                 <Button Grid.Column="2" Content="Сохранить в PDF" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding SaveSpecialityPdfCommand}"/>
                             </Grid>
 
-                            <TreeView Grid.Row="1" ItemsSource="{Binding FacultyReports}" Margin="0,0,0,0" BorderThickness="0">
-                                <TreeView.Resources>
-                                    <HierarchicalDataTemplate DataType="{x:Type dto:FacultyReport}" ItemsSource="{Binding Specialities}">
-                                        <TextBlock Text="{Binding FacultyName}" FontFamily="Evolventa" FontWeight="Bold" FontSize="18" Foreground="#001486" Margin="0,10,0,5"/>
-                                    </HierarchicalDataTemplate>
-                                    <HierarchicalDataTemplate DataType="{x:Type dto:SpecialityReport}" ItemsSource="{Binding Abiturients}">
-                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
-                                            <TextBlock Text="{Binding SpecialityName}" FontFamily="Evolventa" FontWeight="Bold" FontSize="15" Foreground="#001486"/>
-                                            <TextBlock Text="{Binding PlanPlaces, StringFormat=' (План: {0} мест)'}" FontFamily="Evolventa" FontSize="15" Foreground="#001486"/>
-                                        </StackPanel>
-                                    </HierarchicalDataTemplate>
-                                    <DataTemplate DataType="{x:Type dto:CompetitionItem}">
-                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
-                                            <TextBlock Text="{Binding FullName}" FontFamily="Evolventa" Width="250" FontSize="15"/>
-                                            <TextBlock Text="{Binding TotalScore, StringFormat='Баллы: {0}'}" FontFamily="Evolventa" Width="110" FontSize="15"/>
-                                            <TextBlock Text="{Binding Priority, StringFormat='Приоритет: {0}'}" FontFamily="Evolventa" Width="110" FontSize="15"/>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </TreeView.Resources>
-                            </TreeView>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding FacultyReports}" Margin="0,0,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="0,10,0,10">
+                                                <!-- факультет -->
+                                                <TextBlock Text="{Binding FacultyName}" FontFamily="Evolventa" FontWeight="Bold" FontSize="18">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#001486"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Инженерно-физический факультет"> <Setter Property="Foreground" Value="#b92b34"/> </DataTrigger>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Теплоэнергетический факультет"> <Setter Property="Foreground" Value="#ef7f22"/> </DataTrigger>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Факультет информатики и вычислительной техники"> <Setter Property="Foreground" Value="#2d3b67"/> </DataTrigger>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Факультет экономики и управления"> <Setter Property="Foreground" Value="#1c8693"/> </DataTrigger>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Электромеханический факультет"> <Setter Property="Foreground" Value="#593063"/> </DataTrigger>
+                                                                <DataTrigger Binding="{Binding FacultyName}" Value="Электроэнергетический факультет"> <Setter Property="Foreground" Value="#006cb6"/> </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+
+                                                <!-- специальности -->
+                                                <ItemsControl ItemsSource="{Binding Specialities}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                                                    <TextBlock Text="{Binding SpecialityName}" FontFamily="Evolventa" FontWeight="Bold" FontSize="15" Foreground="#000000"/>
+                                                                    <TextBlock Text="{Binding PlanPlaces, StringFormat=' (План: {0} мест)'}" FontFamily="Evolventa" FontSize="15" Foreground="#000000"/>
+                                                                </StackPanel>
+
+                                                                <!-- абитуриенты -->
+                                                                <ItemsControl ItemsSource="{Binding Abiturients}">
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                                                <TextBlock Text="{Binding FullName}" FontFamily="Evolventa" Width="250" FontSize="15" Foreground="#000000"/>
+                                                                                <TextBlock Text="{Binding TotalScore, StringFormat='Баллы: {0}'}" FontFamily="Evolventa" Width="110" FontSize="15" Foreground="#000000"/>
+                                                                                <TextBlock Text="{Binding Priority, StringFormat='Приоритет: {0}'}" FontFamily="Evolventa" Width="110" FontSize="15" Foreground="#000000"/>
+                                                                            </StackPanel>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
                         </Grid>
                     </TabItem>
 

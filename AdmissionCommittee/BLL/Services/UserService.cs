@@ -1,8 +1,9 @@
-﻿using System;
+﻿using BLL.DTO;
+using DAL;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using DAL;
-using BLL.DTO;
 
 namespace BLL.Services
 {
@@ -31,16 +32,10 @@ namespace BLL.Services
             db.SaveChanges();
         }
 
-        public void DeleteWorker(int userId) // удаление работника
+        public void DeleteWorker(int userId)
         {
-            var u = db.users.FirstOrDefault(x => x.id == userId);
-            if (u != null)
-            {
-                var wts = db.worktimes.Where(w => w.user_id == userId).ToList();
-                db.worktimes.RemoveRange(wts);
-                db.users.Remove(u);
-                db.SaveChanges();
-            }
+            db.worktimes.Where(w => w.user_id == userId).ExecuteDelete();
+            db.users.Where(u => u.id == userId).ExecuteDelete();
         }
 
         public List<Salary> CalculateSalary(int userId, DateTime start, DateTime end) // подсчет зп
@@ -209,9 +204,8 @@ namespace BLL.Services
             if (search != null) s = search.Trim(); 
 
             var abiturients = db.abiturients
-                .Where(a => s == "" ||
-                            (a.last_name + " " + a.first_name + " " + a.middle_name)
-                                .Contains(s))
+                .Where(a => s == "" || (a.last_name + " " + a.first_name + " " + a.middle_name)
+                .Contains(s))
                 .OrderBy(a => a.last_name)
                 .ThenBy(a => a.first_name)
                 .Take(50)
@@ -288,7 +282,7 @@ namespace BLL.Services
                 var worktimes = db.worktimes.Where(w => w.user_id == u.id && w.time_in >= startDate && w.time_in <= endDate).ToList();
                 if (!worktimes.Any()) continue;
 
-                var report = new ReportRow { FullName = $"{u.last_name} {u.first_name} {u.middle_name}".Trim() };
+                var report = new ReportRow { FullName = $"{u.last_name} {u.first_name} {u.middle_name}" };
 
                 // группировка по должностям
                 foreach (var group in worktimes.GroupBy(w => w.job_title_id))

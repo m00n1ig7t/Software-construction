@@ -32,9 +32,14 @@ namespace AdmissionCommittee.Services
             return false;
         }
 
-        public bool SaveFileDialog()
+        public bool SaveFileDialog(string fileName)
         {
-            var dlg = new SaveFileDialog { Filter = "PDF Files|*.pdf", DefaultExt = ".pdf" };
+            var dlg = new SaveFileDialog
+            {
+                FileName = fileName,
+                Filter = "PDF Files|*.pdf",
+                DefaultExt = ".pdf"
+            };
             if (dlg.ShowDialog() == true)
             {
                 FilePath = dlg.FileName;

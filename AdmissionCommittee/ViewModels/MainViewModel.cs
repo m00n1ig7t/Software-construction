@@ -1,8 +1,8 @@
 ﻿using AdmissionCommittee.Models;
 using AdmissionCommittee.Services;
+using AdmissionCommittee.Util;
 using BLL.DTO;
 using BLL.Services;
-using QuestPDF.Fluent;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -19,6 +19,8 @@ namespace AdmissionCommittee.ViewModels
         private ApplicationService _appService;
         private CompetitionService _compService;
         private DialogService _dialog;
+        private PdfService _pdfService;
+
 
         // переключение вкладок
         private string _activeTab = "Workers";
@@ -205,12 +207,13 @@ namespace AdmissionCommittee.ViewModels
         public ICommand LoadCompetitionCommand { get; }
         
         
-        public MainViewModel(UserService userService, ApplicationService abitService, CompetitionService compService, DialogService dialogService)
+        public MainViewModel(UserService userService, ApplicationService abitService, CompetitionService compService, DialogService dialogService, PdfService pdfService)
         {
             _userService = userService;
             _appService = abitService;
             _compService = compService;
             _dialog = dialogService;
+            _pdfService = pdfService;
 
             LoadJobTitles();
 
@@ -521,71 +524,13 @@ namespace AdmissionCommittee.ViewModels
 
         private void SavePdf()
         {
-            if (ReportData.Count == 0)
+            if (ReportStartDate == null || ReportEndDate == null)
             {
-                _dialog.ShowMessage("Сначала сформируйте отчет");
+                _dialog.ShowMessage("Выберите временной период");
                 return;
             }
 
-            if (ReportStartDate == null || ReportEndDate == null) return;
-            var start = ReportStartDate.Value;
-            var end = ReportEndDate.Value;
-
-            if (!_dialog.SaveFileDialog()) return;
-            var fileName = _dialog.FilePath;
-
-            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-
-            QuestPDF.Fluent.Document.Create(container =>
-            {
-                container.Page(page =>
-                {
-                    page.Margin(30);
-
-                    page.Header().Text($"Финансовый отчет с {start:dd.MM.yyyy} по {end:dd.MM.yyyy}").SemiBold().FontSize(20);
-
-                    page.Content().PaddingVertical(10).Column(column =>
-                    {
-                        column.Spacing(15);
-
-                        foreach (var person in ReportData)
-                        {
-                            column.Item().Text(text =>
-                            {
-                                text.Span($"{person.FullName}").Bold().FontSize(14);
-                                text.Span($" Итого: {person.TotalSalary:F2} руб.").Bold();
-                            });
-
-                            column.Item().Table(table =>
-                            {
-                                table.ColumnsDefinition(columns =>
-                                {
-                                    columns.RelativeColumn(3);
-                                    columns.RelativeColumn(1);
-                                    columns.RelativeColumn(1);
-                                    columns.RelativeColumn(2);
-                                });
-
-                                table.Header(header =>
-                                {
-                                    header.Cell().Text("Должность").Bold().FontSize(12);
-                                    header.Cell().Text("Часы").Bold().FontSize(12);
-                                    header.Cell().Text("Ставка").Bold().FontSize(12);
-                                    header.Cell().Text("Сумма").Bold().FontSize(12);
-                                });
-
-                                foreach (var job in person.Jobs)
-                                {
-                                    table.Cell().Text(job.JobTitle).FontSize(11);
-                                    table.Cell().Text(job.Hours.ToString()).FontSize(11);
-                                    table.Cell().Text(job.Rate.ToString()).FontSize(11);
-                                    table.Cell().Text(job.TotalSalary.ToString("F2")).FontSize(11);
-                                }
-                            });
-                        }
-                    });
-                });
-            }).GeneratePdf(fileName);
+            _pdfService.GenerateSalaryReport(ReportStartDate.Value, ReportEndDate.Value, ReportData.ToList());
         }
 
         private void LoadSpecialityReport()
@@ -600,71 +545,7 @@ namespace AdmissionCommittee.ViewModels
 
         private void SaveSpecialityPdf()
         {
-            if (FacultyReports.Count == 0)
-            {
-                _dialog.ShowMessage("Сначала сформируйте отчет"); return;
-            }
-
-            if (!_dialog.SaveFileDialog()) return;
-            var fileName = _dialog.FilePath;
-
-            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-
-            QuestPDF.Fluent.Document.Create(container =>
-            {
-                container.Page(page =>
-                {
-                    page.Margin(30);
-
-                    page.Header().Text("Проходящие по конкурсу").SemiBold().FontSize(20);
-
-                    page.Content().PaddingVertical(10).Column(column =>
-                    {
-                        column.Spacing(15);
-
-                        foreach (var faculty in FacultyReports)
-                        {
-                            column.Item().Text(text =>
-                            {
-                                text.Span($"{faculty.FacultyName}").Bold().FontSize(16);
-                            });
-
-                            foreach (var spec in faculty.Specialities)
-                            {
-                                column.Item().Text(text =>
-                                {
-                                    text.Span($"{spec.SpecialityName}").Bold().FontSize(14);
-                                    text.Span($" (План: {spec.PlanPlaces} мест)").FontSize(14);
-                                });
-
-                                column.Item().Table(table =>
-                                {
-                                    table.ColumnsDefinition(columns =>
-                                    {
-                                        columns.RelativeColumn(4);
-                                        columns.RelativeColumn(1);
-                                        columns.RelativeColumn(1);
-                                    });
-
-                                    table.Header(header =>
-                                    {
-                                        header.Cell().Text("ФИО").Bold().FontSize(12);
-                                        header.Cell().Text("Баллы").Bold().FontSize(12);
-                                        header.Cell().Text("Приоритет").Bold().FontSize(12);
-                                    });
-
-                                    foreach (var abit in spec.Abiturients)
-                                    {
-                                        table.Cell().Text(abit.FullName).FontSize(11);
-                                        table.Cell().Text(abit.TotalScore.ToString()).FontSize(11);
-                                        table.Cell().Text(abit.Priority.ToString()).FontSize(11);
-                                    }
-                                });
-                            }
-                        }
-                    });
-                });
-            }).GeneratePdf(fileName);
+            _pdfService.GenerateCompetitionReport(FacultyReports.ToList());
         }
 
         private void SearchAbiturient()

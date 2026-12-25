@@ -3,6 +3,7 @@ using AdmissionCommittee.ViewModels;
 using BLL.DTO;
 using BLL.Services;
 using System.Windows;
+using AdmissionCommittee.Util;
 
 namespace AdmissionCommittee.Views
 {
@@ -12,7 +13,8 @@ namespace AdmissionCommittee.Views
         {
             InitializeComponent();
             var dialogService = new DialogService(userService, abitService, compService);
-            DataContext = new MainViewModel(userService, abitService, compService, dialogService);
+            var pdfService = new PdfService(dialogService);
+            DataContext = new MainViewModel(userService, abitService, compService, dialogService, pdfService);
         }
     }
 }
