@@ -70,6 +70,10 @@ namespace AdmissionCommittee.ViewModels
             {
                 _selectedWorker = value;
                 OnPropertyChanged(nameof(SelectedWorker));
+
+                // сброс итоговой суммы при смене работника
+                TotalSalary = 0;
+
                 if (_selectedWorker != null)
                 {
                     EditFullName = _selectedWorker.FullName;
@@ -328,12 +332,19 @@ namespace AdmissionCommittee.ViewModels
                 JobTitleId = w.JobTitleId
             }).ToList();
 
-            _userService.SaveWorkerData(SelectedWorker.Id, firstName, lastName, middleName, wt);
+            try
+            {
+                _userService.SaveWorkerData(SelectedWorker.Id, firstName, lastName, middleName, wt);
 
-            SelectedWorker.FullName = $"{lastName} {firstName} {middleName}".Trim();
+                SelectedWorker.FullName = $"{lastName} {firstName} {middleName}".Trim();
 
-            LoadWorktimes();         
-            _dialog.ShowMessage("Данные и смены сохранены");
+                LoadWorktimes();
+            }
+            catch (Exception ex)
+            {
+                _dialog.ShowMessage(ex.Message);
+                return;
+            }
         }
 
         private void Calculate()

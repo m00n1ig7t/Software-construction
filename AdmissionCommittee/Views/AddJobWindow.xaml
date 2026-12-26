@@ -2,7 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Новая должность" Height="300" Width="350"
-        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Icon="/Images/embleme.ico">
+    
     <StackPanel Margin="20">
 
         <TextBlock Text="Название должности:" FontWeight="Bold" FontFamily="Evolventa" Foreground="#001486" FontSize="20" Margin="0,0,0,5"/>

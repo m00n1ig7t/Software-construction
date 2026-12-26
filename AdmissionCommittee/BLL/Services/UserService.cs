@@ -46,13 +46,22 @@ namespace BLL.Services
 
             foreach (var group in worktimes.GroupBy(w => w.job_title_id)) // группировка по должностям
             {
-                double totalHoursDouble = group.Sum(w => ((w.time_out ?? DateTime.Now) - w.time_in).TotalHours); // часы
+                // учитываются только закрытые смены
+                var closed = group.Where(w => w.time_out.HasValue).ToList();
+                if (closed.Count == 0) continue;
+
+                double totalHoursDouble = closed.Sum(w => (w.time_out!.Value - w.time_in).TotalHours);
                 int totalHours = (int)Math.Round(totalHoursDouble);
 
-                var jobName = db.job_titles.FirstOrDefault(j => j.id == group.Key).name;
-                int ratePerHour = db.job_titles.FirstOrDefault(j => j.id == group.Key).rate;
+                var job = db.job_titles.FirstOrDefault(j => j.id == group.Key);
+                if (job == null) continue;
 
-                result.Add(new Salary { JobTitle = jobName, Hours = totalHours, Rate = ratePerHour });
+                result.Add(new Salary
+                {
+                    JobTitle = job.name,
+                    Hours = totalHours,
+                    Rate = job.rate
+                });
             }
             return result;
         }
@@ -93,8 +102,8 @@ namespace BLL.Services
             // обновляем существующие и добавляем новые смены
             foreach (var w in worktimes)
             {
-                if (w.TimeOut.Value <= w.TimeIn) throw new Exception($"Время ухода не может быть раньше времени прихода");
-                
+                if (w.TimeOut.HasValue && w.TimeOut.Value <= w.TimeIn) throw new Exception("Время ухода не может быть раньше времени прихода");
+
 
                 var timeIn = DateTime.SpecifyKind(w.Date.Add(w.TimeIn), DateTimeKind.Utc);
                 DateTime? timeOut = null;
@@ -132,27 +141,29 @@ namespace BLL.Services
             {
                 Id = j.id,
                 Name = j.name,
-                Rate = j.rate
+                Rate = j.rate,
+                Icon = j.icon == null ? null : System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, j.icon)
             }).ToList();
         }
 
 
         // создать должность
-        public void AddJobTitle(string name, int rate)
+        public void AddJobTitle(string name, int rate, string? icon = null)
         {
-            db.job_titles.Add(new job_title { name = name, rate = rate });
+            db.job_titles.Add(new job_title { name = name, rate = rate, icon = icon});
             db.SaveChanges();
         }
 
 
         // обновить должность
-        public void UpdateJobTitle(int id, string name, int rate)
+        public void UpdateJobTitle(int id, string name, int rate, string? icon = null)
         {
             var job = db.job_titles.FirstOrDefault(j => j.id == id);
             if (job != null)
             {
                 job.name = name;
                 job.rate = rate;
+                job.icon = icon;
                 db.SaveChanges();
             }
         }

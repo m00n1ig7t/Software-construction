@@ -1,8 +1,10 @@
 ﻿<Window x:Class="AdmissionCommittee.Views.AddApplicationWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="{Binding WindowTitle}" Height="420" Width="400"
-        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+        Title="{Binding WindowTitle}" Height="500" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Icon="/Images/embleme.ico">
+    
     <StackPanel Margin="20">
 
         <TextBlock Text="Абитуриент:" FontWeight="Bold" FontFamily="Evolventa" Foreground="#001486" FontSize="20" Margin="0,0,0,5"/>
@@ -13,6 +15,9 @@
 
         <TextBlock Text="Приоритет:" FontWeight="Bold" FontFamily="Evolventa" Foreground="#001486" FontSize="20" Margin="0,0,0,5"/>
         <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}" Height="30" FontSize="15" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+        <TextBlock Text="Дата подачи:" FontWeight="Bold" FontFamily="Evolventa" Foreground="#001486" FontSize="20" Margin="0,0,0,5"/>
+        <DatePicker SelectedDate="{Binding SelectedDate}" Height="30" FontSize="15" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
 
         <TextBlock Text="Секретарь:" FontWeight="Bold" FontFamily="Evolventa" Foreground="#001486" FontSize="20" Margin="0,0,0,5"/>
         <ComboBox ItemsSource="{Binding Secretaries}" SelectedItem="{Binding SelectedUser}" DisplayMemberPath="FullName" Height="30" FontSize="15" VerticalContentAlignment="Center" Margin="0,0,0,20"/>

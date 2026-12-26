@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Приемная комиссия" Height="600" Width="1000"
         WindowStartupLocation="CenterScreen"
-        xmlns:dto="clr-namespace:BLL.DTO;assembly=BLL">
+        xmlns:dto="clr-namespace:BLL.DTO;assembly=BLL"
+        Icon="/Images/embleme.ico">
     <Window.Resources>
         <Style TargetType="ListBoxItem">
             <Setter Property="Padding" Value="0"/>
@@ -106,7 +107,10 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Grid.Column="0" Width="50" Height="50" Fill="#001486" VerticalAlignment="Center"/>
+                                        <Grid Grid.Column="0" Width="50" Height="50" VerticalAlignment="Center">
+                                            <Ellipse Width="50" Height="50" Fill="#001486"/>
+                                            <TextBox Text="{Binding FullName[0], Mode=OneWay}" MaxLength="1" BorderThickness="0" Background="Transparent" Foreground="White" FontFamily="Evolventa" FontSize="40" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" Margin="9,3,0,0"/>
+                                        </Grid>
                                         <TextBlock Grid.Column="1" Foreground="#001486" FontFamily="Evolventa" Text="{Binding FullName}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0"/>
                                     </Grid>
                                 </Border>
@@ -253,10 +257,7 @@
                         <Button Grid.Column="3" Content="Удалить" FontFamily="Evolventa" FontSize="18" Height="40" Background="#001486" Foreground="#ffffff" BorderThickness="0" Command="{Binding DeleteJobCommand}"/>
                     </Grid>
 
-                    <ListBox Grid.Row="2" ItemsSource="{Binding JobTitles}" SelectedItem="{Binding SelectedJobTitle}"
-                 BorderThickness="0" Background="Transparent"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
-                 Padding="0,0,15,0">
+                    <ListBox Grid.Row="2" ItemsSource="{Binding JobTitles}" SelectedItem="{Binding SelectedJobTitle}" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" Padding="0,0,15,0">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Border Margin="0,0,0,10" CornerRadius="8" Padding="15">
@@ -277,7 +278,12 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <Ellipse Grid.Column="0" Width="50" Height="50" Fill="#001486" VerticalAlignment="Center"/>
+
+                                        <Grid Grid.Column="0" Width="50" Height="50" VerticalAlignment="Center">
+                                            <Ellipse Width="50" Height="50" Fill="#001486"/>
+                                            <Image Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Icon}"/>
+                                        </Grid>
+
                                         <TextBlock Grid.Column="1" Foreground="#001486" FontFamily="Evolventa" Text="{Binding Name}" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0"/>
                                     </Grid>
                                 </Border>
@@ -345,10 +351,11 @@
                         <DataGridTextColumn Header="Номер заявления" Binding="{Binding AppId}" Width="150"/>
                         <DataGridTextColumn Header="ФИО Абитуриента" Binding="{Binding FullName}" Width="270"/>
                         <DataGridTextColumn Header="Специальность" Binding="{Binding Speciality}" Width="240"/>
+                        <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="90"/>
+                        <DataGridTextColumn Header="Дата подачи" Binding="{Binding Date, StringFormat='dd.MM.yyyy'}" Width="120"/>
                         <DataGridTextColumn Header="Сумма баллов" Binding="{Binding Score}" Width="130"/>
                         <DataGridTextColumn Header="Предметы : баллы" Binding="{Binding Subjects}" Width="430"/>
                         <DataGridTextColumn Header="Достижения" Binding="{Binding Achievement}" Width="110"/>
-                        <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="90"/>
                         <DataGridTextColumn Header="Секретарь" Binding="{Binding UserName}" Width="230"/>
                     </DataGrid.Columns>
                 </DataGrid>

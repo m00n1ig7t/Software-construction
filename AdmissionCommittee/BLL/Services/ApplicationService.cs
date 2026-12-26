@@ -1,8 +1,9 @@
-﻿using System;
+﻿using BLL.DTO;
+using DAL;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using DAL;
-using BLL.DTO;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BLL.Services
 {
@@ -60,14 +61,13 @@ namespace BLL.Services
                     Priority = ap.app.priority,
                     Subjects = string.Join("; ", subjects),
                     UserId = ap.app.user_id,
-                    UserName = userName
+                    UserName = userName,
+                    Date = ap.app.date
                 });
             }
 
             return result;
         }
-
-
 
 
         public List<Application> GetAllAbiturients()
@@ -79,7 +79,7 @@ namespace BLL.Services
             }).ToList();
         }
 
-        public void AddApplication(int abiturientId, int specialityId, int priority, int? userId)
+        public void AddApplication(int abiturientId, int specialityId, int priority, int? userId, DateOnly date)
         {
             var userApps = db.applications.Where(a => a.abiturient_id == abiturientId).ToList(); // все заявления абитуриента
 
@@ -87,12 +87,19 @@ namespace BLL.Services
             if (userApps.Any(a => a.priority == priority)) throw new Exception($"У абитуриента уже есть заявление с приоритетом {priority}");
             if (userApps.Count == 0 && priority != 1) throw new Exception("Первое заявление должно иметь приоритет 1");
 
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            var min = new DateOnly(today.Year, 6, 20);
+            var max = new DateOnly(today.Year, 8, 20);
+
+            if (date < min || date > max) throw new Exception("Дата подачи должна быть в период с 20 июня по 20 августа");
+            if (date > today) throw new Exception("Дата подачи не может быть позже сегодняшнего дня");
+
             db.applications.Add(new application
             {
                 abiturient_id = abiturientId,
                 speciality_id = specialityId,
                 priority = priority,
-                date = DateOnly.FromDateTime(DateTime.Now),
+                date = date,
                 user_id = userId
             });
             db.SaveChanges();
@@ -116,20 +123,29 @@ namespace BLL.Services
             }
         }
 
-        public void UpdateApplication(int appId, int abiturientId, int specialityId, int priority, int? userId)
+        public void UpdateApplication(int appId, int abiturientId, int specialityId, int priority, int? userId, DateOnly date)
         {
             var app = db.applications.FirstOrDefault(a => a.application_id == appId);
             if (app == null) return;
 
             var userApps = db.applications.Where(a => a.abiturient_id == abiturientId && a.application_id != appId).ToList();
             if (userApps.Any(a => a.priority == priority)) throw new Exception($"У абитуриента уже есть заявление с приоритетом {priority}");
-            if (priority == 2 && app.priority == 1 && !userApps.Any(a => a.priority == 1))
-                throw new Exception("Нельзя изменить приоритет на 2, так как у абитуриента нет другого заявления с приоритетом 1");
+            if (priority == 2 && app.priority == 1 && !userApps.Any(a => a.priority == 1)) throw new Exception("Нельзя изменить приоритет на 2, так как у абитуриента нет другого заявления с приоритетом 1");
+            if (userApps.Any(a => a.speciality_id == specialityId)) throw new Exception("У абитуриента уже есть заявление на эту специальность");
+
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            var min = new DateOnly(today.Year, 6, 20);
+            var max = new DateOnly(today.Year, 8, 20);
+
+            if (date < min || date > max) throw new Exception("Дата подачи должна быть в период с 20 июня по 20 августа");
+            if (date > today) throw new Exception("Дата подачи не может быть позже сегодняшнего дня");
+
 
             app.abiturient_id = abiturientId;
             app.speciality_id = specialityId;
             app.priority = priority;
             app.user_id = userId;
+            app.date = date;
             db.SaveChanges();
         }
 
